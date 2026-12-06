@@ -46,8 +46,18 @@ export type BackendConfig = {
   model: string | null;
 };
 
-export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+export function getApiBase(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
+  if (typeof window === "undefined") return "http://localhost:8000";
+  const host = window.location.hostname;
+  const codespace = host.match(/^(.+)-3000\.(.+)$/);
+  if (codespace) {
+    return `${window.location.protocol}//${codespace[1]}-8000.${codespace[2]}`;
+  }
+  return "http://localhost:8000";
+}
+
+export const API_BASE = getApiBase();
 
 export const TYPE_LABELS: Record<string, string> = {
   top: "Tops",

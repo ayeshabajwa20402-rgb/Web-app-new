@@ -11,9 +11,7 @@ LENS_LANGUAGE = os.getenv("LENS_LANGUAGE", "en")
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_LENS_IMAGE_BYTES = 480 * 1024
 
-ALLOWED_ORIGINS = os.getenv(
-    "ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
-).split(",")
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "*").split(",")
 
 
 def has_vision() -> bool:
