@@ -17,12 +17,13 @@ fi
 
 if ! pip show uvicorn >/dev/null 2>&1; then
   echo "Installing backend dependencies ..."
-  pip install -q -r backend/requirements.txt
+  pip install -q --timeout 60 --retries 8 -r backend/requirements.txt || \
+  pip install -q --timeout 120 --retries 8 -r backend/requirements.txt
 fi
 
 if [ ! -d frontend/node_modules/next ]; then
   echo "Installing frontend dependencies (first run takes ~1 min) ..."
-  cd frontend && npm install --no-audit --no-fund && cd ..
+  cd frontend && npm install --no-audit --no-fund --fetch-retries=8 && cd ..
 fi
 
 echo "Starting API on port 8000 ..."
