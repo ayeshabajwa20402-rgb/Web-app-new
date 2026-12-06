@@ -15,6 +15,16 @@ if [ ! -f backend/.env ]; then
   echo ""
 fi
 
+if ! pip show uvicorn >/dev/null 2>&1; then
+  echo "Installing backend dependencies ..."
+  pip install -q -r backend/requirements.txt
+fi
+
+if [ ! -d frontend/node_modules/next ]; then
+  echo "Installing frontend dependencies (first run takes ~1 min) ..."
+  cd frontend && npm install --no-audit --no-fund && cd ..
+fi
+
 echo "Starting API on port 8000 ..."
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --app-dir backend &
 BACKEND_PID=$!
