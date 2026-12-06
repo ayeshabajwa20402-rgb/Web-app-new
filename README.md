@@ -4,6 +4,26 @@ Upload an outfit photo (e.g. a Pinterest pin) and find shoppable matches for
 every piece — tops, bottoms, shoes, accessories — with prices, ratings, review
 counts and buy links, ranked and sortable.
 
+## Run it in your browser (nothing to install)
+
+Uses GitHub Codespaces (free tier: 120 hours/month):
+
+1. Open this repo on github.com and click the green **Code** button →
+   **Codespaces** tab → **Create codespace on main**.
+2. Wait ~1–2 minutes while dependencies install automatically.
+3. In the terminal at the bottom, type:
+
+   ```bash
+   bash run.sh
+   ```
+
+4. A popup appears — click **Open in Browser**. The app is live in your
+   browser. Full UI runs in demo mode with sample data until you add API keys.
+5. For real searches: open `backend/.env` in the editor, paste your
+   `MISTRAL_API_KEY` and `SERPAPI_API_KEY`, then re-run `bash run.sh`.
+
+## Run it on your own computer
+
 ## How it works
 
 1. **Upload** — you drop an outfit image into the web app.

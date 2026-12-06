@@ -1,0 +1,22 @@
+{
+  "name": "Outfit Finder",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "postCreateCommand": "pip install -r backend/requirements.txt && cd frontend && npm install --no-audit --no-fund",
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Outfit Finder UI",
+      "onAutoForward": "openBrowser"
+    },
+    "8000": {
+      "label": "Outfit Finder API",
+      "onAutoForward": "silent"
+    }
+  },
+  "remoteUser": "vscode"
+}
